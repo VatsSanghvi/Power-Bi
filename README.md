@@ -8,7 +8,7 @@ A one-page Power BI report that shows which employees leave a company and what t
 
 ## What the data shows
 
-Overall attrition is 16.1%. Some groups leave far more often:
+Overall attrition is 16.1%. Some groups are well above that:
 
 | Group | Left | Attrition rate | Compared with |
 |---|---|---|---|
@@ -30,9 +30,9 @@ The report shows where attrition is highest. It can't prove what caused it.
 1. Download `HR Attrition Dashboard.pbix` and open it in Power BI Desktop, which is free and runs on Windows.
 2. Choose a department on the left, or click any bar to filter the whole page. Click it again to clear the filter.
 
-Coral bars are at 20% or higher and teal bars are below. All the bars share one 0–70% scale, so you can compare them across charts. The dashed line is the company average.
+Coral bars are at 20% or higher and teal bars are below. Every bar chart runs from 0 to 70%, so a small difference never looks like a big one. The dashed line is the company average.
 
-The data is saved inside the report, so it works without the CSV. To refresh it, first point the report to your copy of the file: go to **Transform data > Data source settings > Change Source** and pick `HR_Analytics.csv`. The 16.1% average line is a fixed value, so change it if you load different data.
+The data is saved inside the report, so it works without the CSV. To refresh it, first point the report to your copy of the file: go to **Transform data > Data source settings > Change Source** and pick `HR_Analytics.csv`. The 16.1% average line and its label are typed in, so update them if you load different data.
 
 ## How it's built
 
@@ -46,7 +46,10 @@ The report has two DAX measures:
 
 ```dax
 AttritionSum = SUM(HR_Analytics[AttritionCount])
-AttritionRate = SUM(HR_Analytics[AttritionCount]) / SUM(HR_Analytics[EmployeeCount])
+
+AttritionRate =
+SUM(HR_Analytics[AttritionCount])
+    / SUM(HR_Analytics[EmployeeCount])
 ```
 
 `EmployeeCount` is 1 on every row, so the rate is always leavers divided by employees in the current selection.
